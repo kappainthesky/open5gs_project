@@ -1,0 +1,12 @@
+# 機密與大檔：不要進 repo
+ipsec.secrets
+*.secrets
+*.pcap
+*.pcapng
+*.zip
+*.7z
+*.vmdk
+*.vmx
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,16 @@
+# VM-UP：/etc/nftables.d/n4guard.nft（P1）
+# 說明書 4.4 的初版，負責人：葉力誠。驗證後請更新本註解。
+table inet n4guard
+delete table inet n4guard
+table inet n4guard {
+  chain input {
+    type filter hook input priority filter; policy accept;
+    iif lo accept                         # 本機 loopback 不檢查（見下方說明）
+    udp dport 8805 ip saddr 192.168.56.10 counter accept
+    udp dport 8805 limit rate 10/minute log prefix "N4-DENY " counter drop
+    udp dport 8805 counter drop
+    udp dport 2152 ip saddr 192.168.56.10 counter accept
+    udp dport 2152 limit rate 10/minute log prefix "N3-DENY " counter drop
+    udp dport 2152 counter drop
+  }
+}

@@ -1,0 +1,14 @@
+--- a/upf.yaml
++++ b/upf.yaml
+@@ -166,9 +166,9 @@
+ #
+ upf:
+     pfcp:
+-      - addr: 127.0.0.7
++      - addr: 192.168.56.20
+     gtpu:
+-      - addr: 127.0.0.7
++      - addr: 192.168.56.20
+     subnet:
+       - addr: 10.45.0.1/16
+       - addr: 2001:db8:cafe::1/48

@@ -1,0 +1,13 @@
+--- a/enb.conf
++++ b/enb.conf
+@@ -22,8 +22,8 @@
+ enb_id = 0x19B
+ mcc = 001
+ mnc = 01
+-mme_addr = 127.0.0.5
+-gtp_bind_addr = 127.0.1.1
++mme_addr = 192.168.56.10
++gtp_bind_addr = 192.168.56.10
+ s1c_bind_addr = 127.0.1.1
+ s1c_bind_port = 0
+ n_prb = 50

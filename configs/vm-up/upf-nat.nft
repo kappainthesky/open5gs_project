@@ -1,0 +1,8 @@
+table ip upfnat
+delete table ip upfnat
+table ip upfnat {
+  chain post {
+    type nat hook postrouting priority srcnat; policy accept;
+    ip saddr 10.45.0.0/16 oifname "ens33" counter masquerade
+  }
+}
